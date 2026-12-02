@@ -94,7 +94,12 @@ function recycleurs_import($data)
     if ($nb_recycleurs > $required_recy) {
 
         //On vérifie si il y a une porte de saut à proximité (La porte n'est dispo que sur les lunes)
-        $request = "SELECT `planet_name` FROM " . TABLE_USER_BUILDING . " WHERE  `PoSa` = '1' AND `coordinates` = '$coordinates'";
+        $request = "SELECT object.`name` FROM " . TABLE_USER_BUILDING . " object"
+            . " INNER JOIN " . TABLE_GAME_POSITION . " position ON position.`id` = object.`position_id`"
+            . " INNER JOIN " . TABLE_GAME_ASTRO_OBJECT_BUILDING . " building ON building.`astro_object_id` = object.`id`"
+            . " WHERE object.`type` = 'moon' AND building.`PoSa` = 1"
+            . " AND CONCAT(position.`galaxy`, ':', position.`system`, ':', position.`row`) = '"
+            . $db->sql_escape_string($coordinates) . "'";
         $posa = $db->sql_numrows($db->sql_query($request));
 
         add_recyclers($player_galaxy, $player_system, $player_position, $posa, $nb_recycleurs, true);
