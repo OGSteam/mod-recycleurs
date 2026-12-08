@@ -73,7 +73,7 @@ for ($i = 1; $i < $nb_galaxies; $i++) {
         $time = $rows["time"];
         $time = date("d M Y", $time);
         echo '<th width="20%" align="center"><b>' . $time . '</b></th>';
-        if ($rows['user_name'] == $user_data['user_name'] || $user_data["user_admin"] == 1 || $user_data["user_coadmin"] == 1) {
+        if ($rows['user_name'] == $user_data['user_name'] || $user_data["admin"] == 1 || $user_data["coadmin"] == 1) {
             echo '<th width="15%" align="center"><form method="POST" action="index.php?action=recycleurs&sub_action=supp">
             <input type="hidden" name="sub_action" value="supp">
             <input type="hidden" value="suppression" name="suppression">
