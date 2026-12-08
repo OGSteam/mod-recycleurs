@@ -71,7 +71,7 @@ if (!defined('IN_SPYOGAME')) {
                 $time = date("d M Y", $time);
                 echo '<td width="20%" align="center"><b>' . $time . '</b></td>';
                 echo '<td width="20%" align="center"><b>' . $rows['user_name'] . '</b></td>';
-                if ($rows['user_name'] == $user_data['user_name'] || $user_data["user_admin"] == 1 || $user_data["user_coadmin"] == 1) {
+                if ($rows['user_name'] == $user_data['user_name'] || $user_data["admin"] == 1 || $user_data["coadmin"] == 1) {
                     echo '<td width="15%" align="center"><form method="POST" action="index.php?action=recycleurs&sub_action=suppp">
             <input type="hidden" name="sub_action" value="suppp">
             <input type="hidden" value="suppression" name="suppression">

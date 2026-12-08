@@ -46,7 +46,7 @@ include_once("views/page_header.php");
                             echo "</th>";
                         }
 
-                        if ($user_data['user_admin'] == 1 || $user_data['user_coadmin'] == 1) {
+                        if ($user_data['user_admin'] == 1 || $user_data['coadmin'] == 1) {
                             if ($pub_sub_action != 'admin') {
                                 echo "\t\t\t" . "<td class='c' width='150' onclick=\"window.location = 'index.php?action=recycleurs&sub_action=admin';\">";
                                 echo "<a style='cursor: pointer'><font color:'lime'>Administration</font></a>";
