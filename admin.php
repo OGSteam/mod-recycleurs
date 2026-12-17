@@ -3,7 +3,7 @@ if (!defined('IN_SPYOGAME')) {
     die("Hacking attempt");
 }
 
-if ($user_data["user_admin"] != 1 && $user_data["user_coadmin"] != 1) {
+if ($user_data["admin"] != 1 && $user_data["coadmin"] != 1) {
     redirection("index.php?action=message&id_message=forbidden&info");
 }
 
@@ -48,7 +48,3 @@ if ($user_data["user_admin"] != 1 && $user_data["user_coadmin"] != 1) {
     </table>
 </form>
 <br>
-		
-		
-
-	
